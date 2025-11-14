@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martabak Mini Ceria - Pesan Online!</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menerapkan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Efek bayangan yang lebih lembut */
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .card-shadow:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header (Diperbarui) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-yellow-500">MARTABAK MINIE</h1>
+            <div class="text-gray-600">
+                <!-- Ikon keranjang sederhana -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count" class="text-sm font-bold ml-1">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-yellow-300 via-green-300 to-blue-300 text-white text-center p-12 md:p-20">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-800">Manisnya Martabak Mini Ceria!</h2>
+        <p class="text-xl text-gray-700 mb-8">Pesan rasa favoritmu sekarang. Pembayaran mudah via E-Wallet.</p>
+        <a href="#menu" class="bg-white text-yellow-600 font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:bg-gray-100 transition duration-300">
+            Lihat Menu
+        </a>
+    </section>
+
+    <!-- Konten Utama -->
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <!-- Bagian Menu Produk -->
+        <section id="menu" class="mb-12">
+            <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Pilih Varian Rasa</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Produk 1: Coklat -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow transition-all duration-300">
+                    <img src="https://i.ytimg.com/vi/yLz5rwrKaFY/sddefault.jpg" 
+                         alt="Foto Martabak Mini Coklat" 
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/FDE047/333333?text=Gambar+Coklat'">
+                    <div class="p-5">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Martabak Coklat</h4>
+                        <p class="text-gray-600 mb-4">Taburan coklat klasik yang melimpah di atas adonan lembut.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">Rp 3.500</span>
+                            <button onclick="addToCart(1)" class="bg-green-500 text-white font-semibold py-2 px-5 rounded-full hover:bg-green-600 transition duration-300">
+                                Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 2: Keju -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow transition-all duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLtaR_4PmyEpJNlx6qE9SE96mCq2xLu-2B7w&s" 
+                         alt="Foto Martabak Mini Keju" 
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/93C5FD/333333?text=Gambar+Keju'">
+                    <div class="p-5">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Martabak Keju</h4>
+                        <p class="text-gray-600 mb-4">Parutan keju gurih yang berpadu sempurna dengan susu kental manis.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">Rp 3.500</span>
+                            <button onclick="addToCart(2)" class="bg-green-500 text-white font-semibold py-2 px-5 rounded-full hover:bg-green-600 transition duration-300">
+                                Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 3: Coklat Keju -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow transition-all duration-300">
+                    <img src="https://i0.wp.com/resepkoki.id/wp-content/uploads/2021/11/Resep-Martabak-Manis.jpg?fit=400%2C533&ssl=1" 
+                         alt="Foto Martabak Mini Coklat Keju" 
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/86EFAC/333333?text=Gambar+Coklat+Keju'">
+                    <div class="p-5">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Coklat Keju</h4>
+                        <p class="text-gray-600 mb-4">Perpaduan istimewa antara gurihnya keju dan manisnya coklat.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">Rp 4.000</span>
+                            <button onclick="addToCart(3)" class="bg-green-500 text-white font-semibold py-2 px-5 rounded-full hover:bg-green-600 transition duration-300">
+                                Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Keranjang & Pembayaran -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-4">Keranjang Anda</h3>
+            
+            <!-- Notifikasi/Pesan (Akan menjadi Struk Pembayaran Sukses) -->
+            <div id="message-box" class="mb-4 rounded-lg p-4 text-center hidden"></div>
+
+            <!-- Daftar Item Keranjang -->
+            <div id="cart-items-container" class="mb-6">
+                <!-- Item keranjang akan ditambahkan oleh JavaScript -->
+                <p id="empty-cart-message" class="text-gray-500 text-center">Keranjang Anda masih kosong.</p>
+            </div>
+
+            <!-- Data Pembeli -->
+            <div class="mb-8 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                <h4 class="text-xl font-bold text-gray-800 mb-3">Data Pengiriman & Pembeli</h4>
+                
+                <!-- Input Nama -->
+                <div class="mb-3">
+                    <label for="customer-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                    <input type="text" id="customer-name" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <!-- Input Kelas/Kontak -->
+                <div class="mb-3">
+                    <label for="customer-class" class="block text-sm font-medium text-gray-700 mb-1">Kelas/Nomor Kontak (Opsional)</label>
+                    <input type="text" id="customer-class" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="Contoh: XII IPA 2 atau 0812...">
+                </div>
+                
+                <!-- Pilihan Pengambilan/Pengiriman -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Pilihan Pengambilan <span class="text-red-500">*</span></label>
+                    <div class="flex gap-4">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="delivery-option" value="pickup" checked class="form-radio text-green-600 h-5 w-5" onclick="setDeliveryOption('pickup')">
+                            <span class="ml-2 text-gray-700 font-medium">Self Pick-up (Ambil Sendiri)</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="delivery-option" value="delivery" class="form-radio text-green-600 h-5 w-5" onclick="setDeliveryOption('delivery')">
+                            <span class="ml-2 text-gray-700 font-medium">Delivery (Antar)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Input Alamat (Hanya tampil saat Delivery dipilih) -->
+                <div id="address-field" class="mb-3 hidden">
+                    <label for="customer-address" class="block text-sm font-medium text-gray-700 mb-1">Alamat Lengkap (Termasuk No. Rumah/Kantor) <span class="text-red-500">*</span></label>
+                    <textarea id="customer-address" rows="3" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="Tuliskan alamat lengkap Anda" required></textarea>
+                </div>
+            </div>
+            <!-- END Data Pembeli -->
+
+
+            <!-- Total Belanja -->
+            <div class="border-t pt-6 mb-6">
+                <div class="flex justify-between items-center">
+                    <span class="text-xl text-gray-700">Total Belanja:</span>
+                    <span id="total-price" class="text-3xl font-bold text-green-600">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Pilihan E-Wallet -->
+            <div class="mb-6">
+                <h4 class="text-xl font-semibold text-gray-800 mb-4">Pilih Metode Pembayaran E-Wallet: <span class="text-red-500">*</span></h4>
+                <div class="space-y-3">
+                    
+                    <!-- GoPay -->
+                    <button class="ewallet-btn flex items-center p-3 w-full border border-gray-300 rounded-lg transition-all duration-200 hover:bg-gray-100" data-wallet="GoPay">
+                        <img src="https://placehold.co/100x40/00AEEF/FFFFFF?text=GoPay" alt="GoPay" class="h-10 rounded-md opacity-70 flex-shrink-0">
+                        <div class="ml-4 text-left">
+                            <p class="font-bold text-gray-700">GoPay (083861562544)</p>
+                            <p class="text-sm text-gray-500">a.n. Ukhti Runnisa</p>
+                        </div>
+                    </button>
+                    
+                    <!-- OVO -->
+                    <button class="ewallet-btn flex items-center p-3 w-full border border-gray-300 rounded-lg transition-all duration-200 hover:bg-gray-100" data-wallet="OVO">
+                        <img src="https://placehold.co/100x40/4D2A96/FFFFFF?text=OVO" alt="OVO" class="h-10 rounded-md opacity-70 flex-shrink-0">
+                        <div class="ml-4 text-left">
+                            <p class="font-bold text-gray-700">OVO (082280354522)</p>
+                            <p class="text-sm text-gray-500">a.n. M. Subqi Auladie</p>
+                        </div>
+                    </button>
+                    
+                    <!-- DANA -->
+                    <button class="ewallet-btn flex items-center p-3 w-full border border-gray-300 rounded-lg transition-all duration-200 hover:bg-gray-100" data-wallet="DANA">
+                        <img src="https://placehold.co/100x40/108EE9/FFFFFF?text=DANA" alt="DANA" class="h-10 rounded-md opacity-70 flex-shrink-0">
+                        <div class="ml-4 text-left">
+                            <p class="font-bold text-gray-700">DANA (085811457426)</p>
+                            <p class="text-sm text-gray-500">a.n. Karina Divitri Rinaldi</p>
+                        </div>
+                    </button>
+                    
+                    <!-- ShopeePay -->
+                    <button class="ewallet-btn flex items-center p-3 w-full border border-gray-300 rounded-lg transition-all duration-200 hover:bg-gray-100" data-wallet="ShopeePay">
+                        <img src="https://placehold.co/100x40/EE4D2D/FFFFFF?text=ShopeePay" alt="ShopeePay" class="h-10 rounded-md opacity-70 flex-shrink-0">
+                        <div class="ml-4 text-left">
+                            <p class="font-bold text-gray-700">ShopeePay (083861562544)</p>
+                            <p class="text-sm text-gray-500">a.n. Ukhti Runnisa</p>
+                        </div>
+                    </button>
+
+                </div>
+                <input type="hidden" id="selected-wallet" value="">
+            </div>
+
+            <!-- Tombol Checkout -->
+            <button onclick="checkout()" class="w-full bg-blue-500 text-white font-bold py-4 px-6 rounded-lg text-xl hover:bg-blue-600 transition duration-300 disabled:bg-gray-400" id="checkout-button" disabled>
+                Bayar Sekarang
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer (Diperbarui) -->
+    <footer class="text-center p-8 mt-12 bg-gray-200 text-gray-600">
+        <p>Dibuat oleh KARINA DIVITRI RINALDI, M. SUBQI AULADIE dan UKHTI RUNNISA XII-I</p>
+    </footer>
+
+    <script>
+        // Data E-Wallet
+        const EwalletAccounts = {
+            "GoPay": { number: "083861562544", name: "Ukhti Runnisa" },
+            "OVO": { number: "082280354522", name: "M. Subqi Auladie" },
+            "DANA": { number: "085811457426", name: "Karina Divitri Rinaldi" },
+            "ShopeePay": { number: "083861562544", name: "Ukhti Runnisa" }
+        };
+
+        // Data Produk
+        const products = [
+            { id: 1, name: 'Martabak Coklat', price: 3500 },
+            { id: 2, name: 'Martabak Keju', price: 3500 },
+            { id: 3, name: 'Coklat Keju', price: 4000 }
+        ];
+
+        // Status Keranjang
+        let cart = {}; // Format: { productId: quantity }
+        let selectedWallet = null;
+        let deliveryOption = 'pickup'; // Default ke pickup
+
+        // Mendapatkan elemen DOM
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const totalPriceEl = document.getElementById('total-price');
+        const cartCountEl = document.getElementById('cart-count');
+        const messageBox = document.getElementById('message-box');
+        const checkoutButton = document.getElementById('checkout-button');
+        const selectedWalletInput = document.getElementById('selected-wallet');
+        const ewalletButtons = document.querySelectorAll('.ewallet-btn');
+        
+        // ELEMEN UNTUK DATA PEMBELI
+        const customerNameInput = document.getElementById('customer-name');
+        const customerClassInput = document.getElementById('customer-class');
+        const customerAddressTextarea = document.getElementById('customer-address');
+        const addressFieldDiv = document.getElementById('address-field');
+
+        // Fungsi untuk menambah item ke keranjang
+        function addToCart(productId) {
+            if (cart[productId]) {
+                cart[productId]++;
+            } else {
+                cart[productId] = 1;
+            }
+            updateCartDisplay();
+            showMessage('Berhasil ditambahkan ke keranjang!', 'success');
+        }
+
+        // Fungsi untuk mengurangi item dari keranjang
+        function removeFromCart(productId) {
+            if (cart[productId] && cart[productId] > 0) {
+                cart[productId]--;
+                if (cart[productId] === 0) {
+                    delete cart[productId];
+                }
+            }
+            updateCartDisplay();
+        }
+
+        // Fungsi: Mengatur Pilihan Pengambilan/Pengiriman
+        function setDeliveryOption(option) {
+            deliveryOption = option;
+            if (option === 'delivery') {
+                addressFieldDiv.classList.remove('hidden');
+                customerAddressTextarea.required = true;
+            } else {
+                addressFieldDiv.classList.add('hidden');
+                customerAddressTextarea.required = false;
+                customerAddressTextarea.value = ''; // Kosongkan alamat jika beralih ke pickup
+            }
+            updateCheckoutButtonState();
+        }
+        
+        // Listener untuk validasi input data pembeli (dijalankan saat ada perubahan pada input)
+        customerNameInput.addEventListener('input', updateCheckoutButtonState);
+        customerClassInput.addEventListener('input', updateCheckoutButtonState);
+        customerAddressTextarea.addEventListener('input', updateCheckoutButtonState);
+        
+
+        // Fungsi untuk memperbarui tampilan keranjang
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = ''; // Kosongkan kontainer
+            let total = 0;
+            let totalItems = 0;
+            const productIds = Object.keys(cart);
+
+            if (productIds.length === 0) {
+                cartItemsContainer.appendChild(emptyCartMessage);
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                productIds.forEach(id => {
+                    const product = products.find(p => p.id == id);
+                    const quantity = cart[id];
+                    const itemTotal = product.price * quantity;
+                    total += itemTotal;
+                    totalItems += quantity;
+
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex justify-between items-center py-3 border-b';
+                    itemEl.innerHTML = `
+                        <div>
+                            <p class="font-semibold text-lg">${product.name}</p>
+                            <p class="text-gray-500">Rp ${formatCurrency(product.price)} x ${quantity}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-semibold text-lg">Rp ${formatCurrency(itemTotal)}</span>
+                            <button onclick="removeFromCart(${id})" class="bg-red-100 text-red-600 font-bold px-2 py-1 rounded-md text-xs hover:bg-red-200">-</button>
+                            <button onclick="addToCart(${id})" class="bg-green-100 text-green-600 font-bold px-2 py-1 rounded-md text-xs hover:bg-green-200">+</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+            }
+
+            totalPriceEl.textContent = `Rp ${formatCurrency(total)}`;
+            cartCountEl.textContent = totalItems;
+            
+            // Mengaktifkan/menonaktifkan tombol checkout
+            updateCheckoutButtonState();
+        }
+
+        // Fungsi untuk memilih e-wallet
+        ewalletButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Hapus style dari semua tombol
+                ewalletButtons.forEach(btn => {
+                    btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-300');
+                    btn.classList.add('border-gray-300');
+                    btn.querySelector('img').classList.add('opacity-70');
+                    btn.querySelector('p:first-child').classList.remove('text-blue-600');
+                });
+                
+                // Tambahkan style ke tombol yang diklik
+                button.classList.remove('border-gray-300');
+                button.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-300');
+                button.querySelector('img').classList.remove('opacity-70');
+                button.querySelector('p:first-child').classList.add('text-blue-600'); // Highlight text
+
+                selectedWallet = button.getAttribute('data-wallet');
+                selectedWalletInput.value = selectedWallet;
+                updateCheckoutButtonState();
+            });
+        });
+        
+        // Fungsi untuk memperbarui status tombol checkout
+        function updateCheckoutButtonState() {
+            const cartIsEmpty = Object.keys(cart).length === 0;
+            const isWalletSelected = !!selectedWallet;
+            const isNameFilled = customerNameInput.value.trim() !== '';
+
+            let isAddressValid = true;
+            // Alamat wajib diisi hanya jika delivery dipilih
+            if (deliveryOption === 'delivery') {
+                isAddressValid = customerAddressTextarea.value.trim() !== '';
+            }
+
+            // Nonaktifkan tombol checkout jika ada struk yang ditampilkan (opsional: mengantisipasi struk besar yang tumpang tindih)
+            const isReceiptVisible = messageBox.style.display !== 'none' && messageBox.className.includes('mb-8');
+
+
+            if (cartIsEmpty || !isWalletSelected || !isNameFilled || !isAddressValid || isReceiptVisible) {
+                checkoutButton.disabled = true;
+            } else {
+                checkoutButton.disabled = false;
+            }
+        }
+
+        // Fungsi untuk checkout (simulasi)
+        function checkout() {
+            const total = Object.keys(cart).reduce((acc, id) => {
+                const product = products.find(p => p.id == id);
+                return acc + (product.price * cart[id]);
+            }, 0);
+            
+            const customerName = customerNameInput.value.trim();
+            const customerClass = customerClassInput.value.trim() || 'Tidak Diisi';
+            const customerAddress = customerAddressTextarea.value.trim();
+
+            if (total === 0) {
+                showMessage('Keranjang Anda kosong. Silakan pilih produk terlebih dahulu.', 'error');
+                return;
+            }
+            
+            if (!customerName) {
+                showMessage('Mohon isi Nama Lengkap Anda.', 'error');
+                return;
+            }
+
+            if (deliveryOption === 'delivery' && !customerAddress) {
+                showMessage('Mohon isi Alamat Lengkap untuk pengiriman.', 'error');
+                return;
+            }
+            
+            if (!selectedWallet) {
+                showMessage('Silakan pilih metode pembayaran e-wallet terlebih dahulu.', 'error');
+                return;
+            }
+
+            const deliveryInfo = deliveryOption === 'pickup' 
+                ? 'Self Pick-up (Ambil di tempat)' 
+                : `Delivery ke: ${customerAddress}`;
+            
+            const account = EwalletAccounts[selectedWallet];
+
+
+            showMessage(`Memproses pembayaran... (Simulasi dengan ${selectedWallet})`, 'info');
+            checkoutButton.disabled = true;
+            
+            // Hapus daftar item keranjang saat memproses (agar tidak terlihat di bawah struk)
+            cartItemsContainer.innerHTML = '';
+            emptyCartMessage.style.display = 'none';
+
+
+            // Simulasi proses pembayaran
+            setTimeout(() => {
+                
+                const receiptHTML = `
+                    <div class="p-6 md:p-8 bg-white rounded-xl shadow-2xl border-4 border-green-500 max-w-lg mx-auto transform scale-100 transition duration-300">
+                        <h4 class="text-3xl font-bold text-green-600 mb-4 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            Pesanan Berhasil Dibuat!
+                        </h4>
+                        <div class="text-left space-y-3 text-gray-700 text-base border-t pt-4">
+                            <p class="text-lg font-semibold text-gray-800">Detail Pembeli:</p>
+                            <p><strong>Nama:</strong> ${customerName}</p>
+                            <p><strong>Kontak:</strong> ${customerClass}</p>
+                            <p><strong>Pengambilan:</strong> ${deliveryInfo}</p>
+                        </div>
+
+                        <div class="text-left space-y-3 text-gray-700 text-base border-t pt-4 mt-4">
+                            <p class="text-lg font-semibold text-gray-800">Rincian Pembayaran:</p>
+                            <p><strong>Metode:</strong> ${selectedWallet}</p>
+                            <p><strong>Nomor Akun:</strong> <span class="font-mono text-blue-600">${account.number}</span></p>
+                            <p><strong>Atas Nama:</strong> ${account.name}</p>
+                            <p class="pt-2 border-t mt-2"><strong>Total Bayar:</strong> <span class="text-3xl font-extrabold text-green-700">Rp ${formatCurrency(total)}</span></p>
+                        </div>
+                        
+                        <p class="mt-6 text-center text-sm text-gray-500">Silakan lakukan transfer ke nomor akun di atas. Pesanan akan diproses setelah pembayaran dikonfirmasi. Terima kasih!</p>
+                        
+                        <!-- Tombol untuk memulai pesanan baru (Diperbarui) -->
+                        <button onclick="resetOrder()" class="w-full mt-4 bg-yellow-500 text-white font-bold py-3 rounded-lg hover:bg-yellow-600 transition duration-300 shadow-md">
+                            Mau belanja lagi?
+                        </button>
+                    </div>
+                `;
+                
+                showMessage(receiptHTML, 'receipt');
+                // State reset dipindahkan ke fungsi resetOrder(), agar struk tidak hilang.
+
+            }, 2500);
+        }
+
+        // Fungsi untuk menampilkan pesan (diperbarui untuk menangani struk)
+        function showMessage(message, type = 'success') {
+            messageBox.style.display = 'block';
+
+            if (type === 'receipt') {
+                messageBox.innerHTML = message;
+                messageBox.className = 'mb-8'; // Class untuk menampung struk HTML
+                // Struk ini tetap tampil sampai tombol "Mau belanja lagi?" ditekan.
+                updateCheckoutButtonState(); 
+                return;
+            }
+            
+            // Reset message box untuk pesan standar (success/error/info)
+            messageBox.innerHTML = `<p>${message}</p>`;
+            messageBox.className = 'mb-4 rounded-lg p-4 text-center transition-all duration-300'; 
+
+            if (type === 'success') {
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+            } else if (type === 'error') {
+                messageBox.classList.add('bg-red-100', 'text-red-800');
+            } else if (type === 'info') {
+                messageBox.classList.add('bg-blue-100', 'text-blue-800');
+            }
+            
+            // PENTING: Pesan standar tidak lagi hilang otomatis (setTimeout dihapus).
+            // Pesan akan tetap tampil sampai ada aksi lain (seperti menambah item/checkout) 
+            // yang menimpanya atau sampai `resetOrder()` dipanggil.
+            updateCheckoutButtonState();
+        }
+        
+        // Fungsi baru untuk mereset seluruh pesanan dan tampilan saat tombol "Mau belanja lagi?" diklik
+        function resetOrder() {
+            // 1. Reset Cart State
+            cart = {}; 
+            selectedWallet = null;
+            
+            // 2. Reset Input Fields
+            customerNameInput.value = '';
+            customerClassInput.value = '';
+            customerAddressTextarea.value = '';
+            selectedWalletInput.value = '';
+            
+            // 3. Reset UI Elements
+            // Reset delivery option back to pickup (and hide address field)
+            setDeliveryOption('pickup'); 
+            document.querySelector('input[name="delivery-option"][value="pickup"]').checked = true;
+
+            // Remove e-wallet button styles
+            ewalletButtons.forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-300');
+                btn.classList.add('border-gray-300');
+                btn.querySelector('img').classList.add('opacity-70');
+                btn.querySelector('p:first-child').classList.remove('text-blue-600');
+            });
+
+            // 4. Clear Receipt/Message Box
+            messageBox.style.display = 'none';
+            messageBox.innerHTML = '';
+            
+            // 5. Update Cart Display and Checkout Button Status (akan mengaktifkan kembali jika keranjang diisi)
+            updateCartDisplay(); 
+
+            // 6. Scroll to menu for better UX
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        // Fungsi untuk memformat mata uang
+        function formatCurrency(number) {
+            return new Intl.NumberFormat('id-ID').format(number);
+        }
+
+        // Inisialisasi tampilan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartDisplay();
+            // Inisialisasi default delivery option
+            setDeliveryOption('pickup'); 
+        });
+    </script>
+
+</body>
+</html>
